@@ -7,6 +7,7 @@ databases:
 services:
   - type: web
     name: enhanced-code-analysis
+    rootDir: enhanced-code-analysis-main
     env: python
     buildCommand: "./build.sh"
     startCommand: "gunicorn project.wsgi:application"
