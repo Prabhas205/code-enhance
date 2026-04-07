@@ -1,0 +1,21 @@
+databases:
+  - name: enhanced-code-db
+    databaseName: enhancedcode
+    user: enhanceduser
+    plan: free
+
+services:
+  - type: web
+    name: enhanced-code-analysis
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn project.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: enhanced-code-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
