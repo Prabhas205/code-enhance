@@ -1,13 +1,13 @@
 # Core Django + DB + gRPC packages
-Django>=5.2,<6
-django-allauth>=65.15.0
+Django>=4.2
+django-allauth
 PyMySQL>=1.1.2
 sqlparse>=0.5.5
 grpcio
 grpcio-status
 protobuf>=6.31.1,<7.0.0
 google-api-core>=2.30.0,<3
-gunicorn>=25.3.0
+gunicorn
 
 # Utilities
 python-dotenv>=1.2.2
